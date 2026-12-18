@@ -3,7 +3,7 @@
 # Por defecto se sirve en el dominio propio; con CUSTOM_DOMAIN= vacío se sirve en <usuario>.github.io/<repo>.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-CUSTOM_DOMAIN="${CUSTOM_DOMAIN-ochoonzas.retuertographicdesign.com}"
+CUSTOM_DOMAIN="${CUSTOM_DOMAIN-ochoonzas.com}"
 REPO_NAME="${REPO_NAME:-onzas}"
 rm -rf out
 if [ -n "$CUSTOM_DOMAIN" ]; then
