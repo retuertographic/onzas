@@ -39,7 +39,7 @@ const allPosts: Post[] = [
     excerpt:
       "Fresa, arándanos, moras, frambuesas, piña, papaya, mango y melón, listos para la batidora. Sacas lo que vas a usar y el resto sigue en el congelador.",
     cover: img("fruta-congelada.jpg"),
-    coverAlt: "Fruta congelada y un batido",
+    coverAlt: "Frutos rojos congelados",
     body: [
       { type: "p", text: "La fruta congelada es de esas cosas que, cuando la pruebas, ya no sueltas. Viene limpia y cortada, y sacas solo la que vas a usar." },
       { type: "h2", text: "La que tienes en la tienda" },
@@ -97,7 +97,7 @@ const allPosts: Post[] = [
     excerpt:
       "Bacalao, merluza, salmón, cantarero, sardinas o calamar: en Semana Santa el pescado manda en la mesa. Encárgalo con tiempo y te lo tenemos preparado.",
     cover: img("semana-santa-bacalao.jpg"),
-    coverAlt: "Bacalao",
+    coverAlt: "Filete de pescado blanco con sal gruesa",
     body: [
       { type: "p", text: "En Semana Santa muchas casas cambian la carne por el pescado. Si es tu caso, en la tienda tienes de dónde elegir." },
       { type: "h2", text: "Lo que tienes en el congelador" },
@@ -126,7 +126,7 @@ const allPosts: Post[] = [
     excerpt:
       "Entrecot, solomillo, aguja, espaldilla, falda, rabo, nalga o cuadril. Cada corte tiene su plato; dinos cuál es el tuyo y te lo cortamos.",
     cover: img("vaca-cortes.jpg"),
-    coverAlt: "Cortes de vaca crudos",
+    coverAlt: "Filete de vaca crudo sobre papel de carnicería",
     body: [
       { type: "p", text: "Con la vaca, acertar con el corte es medio plato. Esta es la guía rápida que te damos en el mostrador." },
       { type: "h2", text: "Para la plancha y la brasa" },
@@ -148,7 +148,7 @@ const allPosts: Post[] = [
     excerpt:
       "Merluza, bacalao, salmón, tilapia y fogonero, sin espinas que pelear ni escamas que limpiar. Sacas las raciones que necesitas y listo.",
     cover: img("pescado-en-piezas.jpg"),
-    coverAlt: "Filetes de pescado crudo",
+    coverAlt: "Pieza de salmón crudo con limón",
     body: [
       { type: "p", text: "El pescado en piezas es la forma más fácil de comer pescado entre semana: viene limpio, en raciones y ultracongelado, así que conserva su sabor y su textura." },
       { type: "h2", text: "Las piezas que tienes" },
@@ -173,7 +173,7 @@ const allPosts: Post[] = [
     excerpt:
       "Croquetas, rabas, calamares, nuggets, pollo frito o buñuelos: del congelador a la freidora y a la mesa, para cuando la fiesta es en casa.",
     cover: img("carnaval-precocinados.jpg"),
-    coverAlt: "Bandeja de fritos para picar",
+    coverAlt: "Bandeja de rabas, langostinos rebozados, croquetas y papas para picar",
     body: [
       { type: "p", text: "Llega el Carnaval y con él las reuniones en casa. Para esos días, los precocinados te salvan: los tienes listos en minutos y gustan a todos." },
       { type: "h2", text: "Del mar" },
@@ -195,7 +195,7 @@ const allPosts: Post[] = [
     excerpt:
       "Costillar, chuletas de aguja, paleta, codillo, papada, bacon, solomillo, lomo, bondiola y falda. Te contamos para qué va cada uno.",
     cover: img("cerdo-cortes.jpg"),
-    coverAlt: "Cortes de cerdo crudos",
+    coverAlt: "Chuletas de cerdo crudas",
     body: [
       { type: "p", text: "El cerdo es de las carnes que más juego dan en la cocina. Estos son los cortes que tienes en el mostrador y para qué los recomendamos." },
       {
@@ -221,7 +221,7 @@ const allPosts: Post[] = [
     excerpt:
       "Después de las fiestas, toca cuidar el bolsillo sin renunciar a la buena mesa. Por caja, por pieza o por unidad: llévate justo lo que vas a usar.",
     cover: img("cuesta-de-enero.jpg"),
-    coverAlt: "Comida casera en la mesa",
+    coverAlt: "Guiso casero de judías y papas",
     body: [
       { type: "p", text: "Enero se hace largo. La buena noticia es que comer bien no tiene por qué ser caro si compras con cabeza." },
       { type: "h2", text: "Tres ideas para la cuesta" },
@@ -247,7 +247,7 @@ const allPosts: Post[] = [
     excerpt:
       "Langostinos salvajes, gambas, cigalas, nécoras, almejas o mejillones para despedir el año. Encárgalo ahora y lo recoges sin colas.",
     cover: img("nochevieja-marisco.jpg"),
-    coverAlt: "Marisco cocido para la cena de Nochevieja",
+    coverAlt: "Langostinos cocidos con limón",
     body: [
       { type: "p", text: "La última semana del año, el marisco vuela. Si lo quieres para Nochevieja, mejor encargarlo ahora." },
       { type: "h2", text: "Langostinos salvajes" },
