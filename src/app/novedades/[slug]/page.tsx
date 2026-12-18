@@ -7,6 +7,8 @@ import { Header } from "@/components/sites/ochoonzas/header";
 import { OrderButton } from "@/components/sites/ochoonzas/order-button";
 import { PostCard } from "@/components/sites/ochoonzas/post-card";
 import { formatDate, getPost, posts, type Block } from "@/components/sites/ochoonzas/posts";
+import { pageMetadata } from "@/components/sites/ochoonzas/seo";
+import { ShareBar } from "@/components/sites/ochoonzas/share-bar";
 import { WhatsappButton } from "@/components/sites/ochoonzas/whatsapp-button";
 
 export const dynamicParams = false;
@@ -19,7 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return { title: `${post.title} · Ocho Onzas`, description: post.excerpt };
+  return pageMetadata({
+    title: `${post.title} · Ocho Onzas`,
+    description: post.excerpt,
+    path: `/novedades/${post.slug}/`,
+    image: { url: post.cover, alt: post.coverAlt },
+    type: "article",
+    publishedTime: post.date,
+  });
 }
 
 function BlockView({ block }: { block: Block }) {
@@ -84,7 +93,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               </div>
             )}
 
-            <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-onzas-light pt-6">
+            <ShareBar className="mt-10 border-t border-onzas-light pt-6" label="Comparte este artículo" />
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               {post.orders ? (
                 post.orders.map((o) => <OrderButton key={o.label} category={o.category} product={o.product} label={o.label} />)
               ) : (

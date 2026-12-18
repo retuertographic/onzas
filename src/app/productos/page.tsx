@@ -7,14 +7,17 @@ import { Header } from "@/components/sites/ochoonzas/header";
 import { freshGroups, frozenGroups } from "@/components/sites/ochoonzas/products-data";
 import { OrderButton } from "@/components/sites/ochoonzas/order-button";
 import { SectionHeading } from "@/components/sites/ochoonzas/section-heading";
+import { pageMetadata } from "@/components/sites/ochoonzas/seo";
+import { ShareStrip } from "@/components/sites/ochoonzas/share-bar";
 import { brand, whatsappLink } from "@/components/sites/ochoonzas/site-data";
 import type { ProductGroup } from "@/components/sites/ochoonzas/types";
 import { WhatsappButton } from "@/components/sites/ochoonzas/whatsapp-button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Productos · Ocho Onzas",
   description: "Carne fresca, pescado, marisco, fruta y precocinados congelados en Los Realejos, por mayor y por menor.",
-};
+  path: "/productos/",
+});
 
 export default function ProductosPage() {
   return (
@@ -75,6 +78,7 @@ export default function ProductosPage() {
           </div>
         </section>
       </main>
+      <ShareStrip />
       <Footer />
       <WhatsappButton />
     </>

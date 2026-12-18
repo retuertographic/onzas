@@ -7,7 +7,16 @@ import { NewsSection } from "@/components/sites/ochoonzas/news-section";
 import { ImageSlider } from "@/components/sites/ochoonzas/image-slider";
 import { Products } from "@/components/sites/ochoonzas/products";
 import { highlightSlides, serviceSlides } from "@/components/sites/ochoonzas/site-data";
+import { pageMetadata } from "@/components/sites/ochoonzas/seo";
+import { ShareStrip } from "@/components/sites/ochoonzas/share-bar";
 import { WhatsappButton } from "@/components/sites/ochoonzas/whatsapp-button";
+
+export const metadata = pageMetadata({
+  title: "Ocho Onzas · Tu aliado en la mesa",
+  description:
+    "Carnicería, congelados, conservas y bebidas en Los Realejos, y reparto a empresas por el norte de Tenerife. Calidad de mercado, precio de barrio y trato de amigos.",
+  path: "/",
+});
 import { WhatWeDo } from "@/components/sites/ochoonzas/what-we-do";
 
 export default function Home() {
@@ -32,6 +41,7 @@ export default function Home() {
         <NewsSection />
         <Contact />
       </main>
+      <ShareStrip />
       <Footer />
       <WhatsappButton />
     </>

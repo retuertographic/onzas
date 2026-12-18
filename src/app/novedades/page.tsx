@@ -5,12 +5,15 @@ import { Footer } from "@/components/sites/ochoonzas/footer";
 import { Header } from "@/components/sites/ochoonzas/header";
 import { PostCard } from "@/components/sites/ochoonzas/post-card";
 import { posts } from "@/components/sites/ochoonzas/posts";
+import { pageMetadata } from "@/components/sites/ochoonzas/seo";
+import { ShareStrip } from "@/components/sites/ochoonzas/share-bar";
 import { WhatsappButton } from "@/components/sites/ochoonzas/whatsapp-button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Novedades · Ocho Onzas",
   description: "Lo que llega al mostrador, ideas para tu cocina y noticias de la tienda de Ocho Onzas en Los Realejos.",
-};
+  path: "/novedades/",
+});
 
 export default function NovedadesPage() {
   return (
@@ -34,6 +37,7 @@ export default function NovedadesPage() {
           </div>
         </section>
       </main>
+      <ShareStrip />
       <Footer />
       <WhatsappButton />
     </>
