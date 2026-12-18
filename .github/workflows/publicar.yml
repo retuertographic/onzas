@@ -5,9 +5,8 @@ name: Publicar novedades programadas
 # También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
 
 on:
-  # Programación diaria: se activa cuando el cliente apruebe los artículos.
-  # schedule:
-  #   - cron: "17 7 * * *" # 07:17 UTC: 7:17 en Canarias en invierno, 8:17 en verano
+  schedule:
+    - cron: "17 7 * * *" # 07:17 UTC: 7:17 en Canarias en invierno, 8:17 en verano
   workflow_dispatch:
 
 permissions:
