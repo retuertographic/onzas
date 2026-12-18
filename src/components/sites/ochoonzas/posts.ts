@@ -28,8 +28,248 @@ export interface Post {
 
 const img = (file: string) => asset(`/sites/ochoonzas/blog/${file}`);
 
-// Ordenados del más reciente al más antiguo.
-export const posts: Post[] = [
+// Todos los artículos, del más reciente al más antiguo (incluidos los programados).
+const allPosts: Post[] = [
+  // --- Publicación quincenal programada (diciembre 2026 – abril 2027) ---
+  {
+    slug: "fruta-congelada-batidos-y-postres",
+    title: "Fruta congelada: batidos y postres sin pelar ni cortar",
+    date: "2027-04-17",
+    category: "Congelados",
+    excerpt:
+      "Fresa, arándanos, moras, frambuesas, piña, papaya, mango y melón, listos para la batidora. Sacas lo que vas a usar y el resto sigue en el congelador.",
+    cover: img("fruta-congelada.jpg"),
+    coverAlt: "Fruta congelada y un batido",
+    body: [
+      { type: "p", text: "La fruta congelada es de esas cosas que, cuando la pruebas, ya no sueltas. Viene limpia y cortada, y sacas solo la que vas a usar." },
+      { type: "h2", text: "La que tienes en la tienda" },
+      { type: "ul", items: ["Fresa, arándanos, moras y frambuesas.", "Piña, papaya y mango.", "Melón."] },
+      { type: "h2", text: "Ideas para usarla" },
+      {
+        type: "ul",
+        items: [
+          "Batido: un puñado de fruta, leche o yogur y a la batidora. Al estar congelada, sale fresquito sin hielo.",
+          "Postre rápido: frutos rojos por encima de un yogur o un helado.",
+          "Para repostería: bizcochos, tartas y coberturas.",
+        ],
+      },
+      { type: "p", text: "Pásate por la tienda o pídela por WhatsApp y te la tenemos preparada para recoger." },
+      { type: "quote", text: "Congelado bien elegido, comida bien resuelta." },
+    ],
+    orders: [{ label: "Pedir fruta congelada", category: "fruta (congelados)" }],
+  },
+  {
+    slug: "pollo-y-pavo-entero-o-en-piezas",
+    title: "Pollo y pavo, entero o en piezas: como te venga mejor",
+    date: "2027-04-02",
+    category: "Del mostrador a tu cocina",
+    excerpt:
+      "Pechuga, muslo, jamoncito, alas, solomillos, hígados y mollejas. Te decimos qué pieza va mejor para el horno, la plancha o el caldo.",
+    cover: img("pollo-pavo.jpg"),
+    coverAlt: "Piezas de pollo crudo",
+    body: [
+      { type: "p", text: "El pollo es lo que más sale del mostrador, y con razón: rinde, gusta a todo el mundo y se hace de mil maneras. El truco es elegir bien la pieza." },
+      { type: "h2", text: "Pollo" },
+      {
+        type: "ul",
+        items: [
+          "Entero: para el horno del domingo.",
+          "Pechuga y solomillos: a la plancha, empanados o en tiras.",
+          "Muslo y jamoncito: jugosos al horno o en guiso.",
+          "Alas: para picar, al horno o fritas.",
+          "Hígados y mollejas: para quien sabe lo que se pide.",
+        ],
+      },
+      { type: "h2", text: "Pavo" },
+      { type: "p", text: "Entero, pechuga, jamoncito o alas. La pechuga de pavo es una carne magra y muy agradecida a la plancha." },
+      { type: "p", text: "Si lo quieres en filetes, troceado o deshuesado, dínoslo y te lo dejamos listo." },
+    ],
+    orders: [
+      { label: "Pedir pollo", category: "pollo (frescos)" },
+      { label: "Pedir pavo", category: "pavo (congelados)" },
+    ],
+  },
+  {
+    slug: "semana-santa-bacalao-y-pescado",
+    title: "Semana Santa: bacalao y pescado para toda la semana",
+    date: "2027-03-18",
+    category: "Temporada",
+    excerpt:
+      "Bacalao, merluza, salmón, cantarero, sardinas o calamar: en Semana Santa el pescado manda en la mesa. Encárgalo con tiempo y te lo tenemos preparado.",
+    cover: img("semana-santa-bacalao.jpg"),
+    coverAlt: "Bacalao",
+    body: [
+      { type: "p", text: "En Semana Santa muchas casas cambian la carne por el pescado. Si es tu caso, en la tienda tienes de dónde elegir." },
+      { type: "h2", text: "Lo que tienes en el congelador" },
+      {
+        type: "ul",
+        items: [
+          "Bacalao, merluza, salmón, tilapia y fogonero, en piezas.",
+          "Cantarero, sardinas, caballas, abadejo, corvina y perca, enteros.",
+          "Pota, potón, calamar, pulpo y choco.",
+          "Y de precocinado: merluza empanada, rabas, calamares y buñuelos.",
+        ],
+      },
+      { type: "h2", text: "Encárgalo con tiempo" },
+      { type: "p", text: "Esa semana hay más movimiento. Escríbenos por WhatsApp qué quieres y para qué día, y lo recoges sin colas en la tienda de Los Realejos." },
+    ],
+    orders: [
+      { label: "Pedir bacalao", category: "pescado en piezas (congelados)", product: "bacalao" },
+      { label: "Pedir pescado", category: "pescado (congelados)" },
+    ],
+  },
+  {
+    slug: "vaca-plancha-horno-o-guiso",
+    title: "Vaca: qué pedir para la plancha, el horno o el guiso",
+    date: "2027-03-03",
+    category: "Del mostrador a tu cocina",
+    excerpt:
+      "Entrecot, solomillo, aguja, espaldilla, falda, rabo, nalga o cuadril. Cada corte tiene su plato; dinos cuál es el tuyo y te lo cortamos.",
+    cover: img("vaca-cortes.jpg"),
+    coverAlt: "Cortes de vaca crudos",
+    body: [
+      { type: "p", text: "Con la vaca, acertar con el corte es medio plato. Esta es la guía rápida que te damos en el mostrador." },
+      { type: "h2", text: "Para la plancha y la brasa" },
+      { type: "p", text: "Entrecot, solomillo y cuadril. Dinos el grosor que te gusta y te lo cortamos al momento." },
+      { type: "h2", text: "Para el horno" },
+      { type: "p", text: "Nalga o una buena pieza entera, para asados y para el redondo de toda la vida." },
+      { type: "h2", text: "Para guisos y caldos" },
+      { type: "p", text: "Aguja, espaldilla, falda y rabo: piezas que necesitan su tiempo y te lo devuelven en sabor." },
+      { type: "p", text: "La carne fresca es producto local; la refrigerada la traemos de los mejores productores de Sudamérica." },
+      { type: "quote", text: "Dinos el peso y el corte, y te lo dejamos listo." },
+    ],
+    orders: [{ label: "Pedir vaca", category: "vaca (frescos)" }],
+  },
+  {
+    slug: "pescado-en-piezas-raciones-listas",
+    title: "Pescado en piezas: raciones listas para la sartén",
+    date: "2027-02-16",
+    category: "Congelados",
+    excerpt:
+      "Merluza, bacalao, salmón, tilapia y fogonero, sin espinas que pelear ni escamas que limpiar. Sacas las raciones que necesitas y listo.",
+    cover: img("pescado-en-piezas.jpg"),
+    coverAlt: "Filetes de pescado crudo",
+    body: [
+      { type: "p", text: "El pescado en piezas es la forma más fácil de comer pescado entre semana: viene limpio, en raciones y ultracongelado, así que conserva su sabor y su textura." },
+      { type: "h2", text: "Las piezas que tienes" },
+      { type: "ul", items: ["Merluza.", "Bacalao.", "Salmón.", "Tilapia.", "Fogonero."] },
+      { type: "h2", text: "Cómo sacarle partido" },
+      {
+        type: "ul",
+        items: [
+          "Descongela en la nevera, de víspera.",
+          "A la plancha, al horno con unas papas o en salsa: todas funcionan.",
+          "Si tienes negocio, te lo troceamos a la medida de tu carta: raciones exactas y menos merma.",
+        ],
+      },
+    ],
+    orders: [{ label: "Pedir pescado en piezas", category: "pescado en piezas (congelados)" }],
+  },
+  {
+    slug: "carnaval-precocinados-para-picar",
+    title: "Carnaval: precocinados para picar en casa",
+    date: "2027-02-01",
+    category: "Temporada",
+    excerpt:
+      "Croquetas, rabas, calamares, nuggets, pollo frito o buñuelos: del congelador a la freidora y a la mesa, para cuando la fiesta es en casa.",
+    cover: img("carnaval-precocinados.jpg"),
+    coverAlt: "Bandeja de fritos para picar",
+    body: [
+      { type: "p", text: "Llega el Carnaval y con él las reuniones en casa. Para esos días, los precocinados te salvan: los tienes listos en minutos y gustan a todos." },
+      { type: "h2", text: "Del mar" },
+      { type: "ul", items: ["Rabas.", "Calamares.", "Merluza empanada.", "Buñuelos."] },
+      { type: "h2", text: "De la tierra" },
+      { type: "ul", items: ["Croquetas.", "Nuggets y pollo frito.", "Crocantes de queso.", "Pizzas, papas y panes."] },
+      { type: "p", text: "Y si sois muchos, llévate la caja entera, que tiene descuento. ¿Solo unos pocos? También te los ponemos por unidad." },
+    ],
+    orders: [
+      { label: "Pedir precocinados del mar", category: "precocinados del mar (congelados)" },
+      { label: "Pedir precocinados de la tierra", category: "precocinados de la tierra (congelados)" },
+    ],
+  },
+  {
+    slug: "cerdo-que-corte-para-cada-plato",
+    title: "Cerdo: qué corte para cada plato",
+    date: "2027-01-16",
+    category: "Del mostrador a tu cocina",
+    excerpt:
+      "Costillar, chuletas de aguja, paleta, codillo, papada, bacon, solomillo, lomo, bondiola y falda. Te contamos para qué va cada uno.",
+    cover: img("cerdo-cortes.jpg"),
+    coverAlt: "Cortes de cerdo crudos",
+    body: [
+      { type: "p", text: "El cerdo es de las carnes que más juego dan en la cocina. Estos son los cortes que tienes en el mostrador y para qué los recomendamos." },
+      {
+        type: "ul",
+        items: [
+          "Costillar: para la brasa o el horno. Tú pones la brasa, nosotros lo dejamos listo.",
+          "Chuletas y chuletas de aguja: a la plancha, rápidas y sabrosas.",
+          "Solomillo y lomo: para filetes, asados o rellenos.",
+          "Bondiola y paleta: para piezas al horno con su tiempo.",
+          "Jamón codillo: al horno, despacio.",
+          "Papada, bacon/panceta y falda: para dar sabor a guisos y potajes, o para la plancha.",
+        ],
+      },
+      { type: "p", text: "¿No sabes cuál coger? Dinos qué vas a cocinar y para cuántos, y te aconsejamos." },
+    ],
+    orders: [{ label: "Pedir cerdo", category: "cerdo (frescos)" }],
+  },
+  {
+    slug: "cuesta-de-enero-comer-bien",
+    title: "Cuesta de enero: comer bien sin pagar de más",
+    date: "2027-01-02",
+    category: "Así trabajamos",
+    excerpt:
+      "Después de las fiestas, toca cuidar el bolsillo sin renunciar a la buena mesa. Por caja, por pieza o por unidad: llévate justo lo que vas a usar.",
+    cover: img("cuesta-de-enero.jpg"),
+    coverAlt: "Comida casera en la mesa",
+    body: [
+      { type: "p", text: "Enero se hace largo. La buena noticia es que comer bien no tiene por qué ser caro si compras con cabeza." },
+      { type: "h2", text: "Tres ideas para la cuesta" },
+      {
+        type: "ul",
+        items: [
+          "Compra solo lo que vas a usar: te lo vendemos por caja, por pieza o por unidad.",
+          "Si gastas mucho de algo, llévate la caja entera: tiene descuento.",
+          "Ten el congelador de tu parte: pescado en piezas, verdura y precocinados para los días sin tiempo.",
+        ],
+      },
+      { type: "h2", text: "Piezas que rinden" },
+      { type: "p", text: "Pollo entero, aguja, falda o costillar dan para varias comidas y para un buen caldo. Pregúntanos y te decimos cómo sacarles partido." },
+      { type: "quote", text: "Lo bueno, a precio de barrio." },
+    ],
+    orders: [{ label: "Hacer un pedido", category: "compra de la semana" }],
+  },
+  {
+    slug: "nochevieja-marisco-con-tiempo",
+    title: "Nochevieja: tu marisco, encargado con tiempo",
+    date: "2026-12-18",
+    category: "Temporada",
+    excerpt:
+      "Langostinos salvajes, gambas, cigalas, nécoras, almejas o mejillones para despedir el año. Encárgalo ahora y lo recoges sin colas.",
+    cover: img("nochevieja-marisco.jpg"),
+    coverAlt: "Marisco cocido para la cena de Nochevieja",
+    body: [
+      { type: "p", text: "La última semana del año, el marisco vuela. Si lo quieres para Nochevieja, mejor encargarlo ahora." },
+      { type: "h2", text: "Langostinos salvajes" },
+      {
+        type: "ul",
+        items: [
+          "N.º 1, a 22,98: los más grandes.",
+          "N.º 2, a 21,98: para el aperitivo, a la plancha o cocidos.",
+          "N.º 3, a 18,98: el de mejor precio.",
+        ],
+      },
+      { type: "h2", text: "Y el resto del marisco" },
+      { type: "p", text: "Gambas, cigalas, langosta, bogavante, nécoras, buey, navajas, mejillones, almejas, coquinas y zamburiñas." },
+      { type: "h2", text: "Cómo encargarlo" },
+      { type: "p", text: "Escríbenos por WhatsApp qué quieres, cuánto y para qué día. Te lo apartamos y lo recoges en la tienda de Los Realejos, de lunes a sábado de 9:00 a 20:30." },
+      { type: "quote", text: "Tú pones la mesa; lo demás, déjanoslo a nosotros." },
+    ],
+    orders: [
+      { label: "Encargar langostinos", category: "langostino salvaje de Nochevieja" },
+      { label: "Encargar marisco", category: "marisco para Nochevieja" },
+    ],
+  },
   {
     slug: "langostinos-salvajes-navidad",
     title: "Ya están aquí los langostinos salvajes de Navidad",
@@ -352,6 +592,15 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+/** Fecha de hoy en Canarias (AAAA-MM-DD) en el momento de construir la web. */
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Canary" }).format(new Date());
+
+/**
+ * Artículos publicados: solo los que tienen fecha de hoy o anterior. Los programados se publican solos
+ * cuando la tarea diaria de GitHub vuelve a construir la web. SHOW_SCHEDULED=1 los muestra todos para revisarlos.
+ */
+export const posts = process.env.SHOW_SCHEDULED ? allPosts : allPosts.filter((p) => p.date <= today);
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 

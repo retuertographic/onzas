@@ -1,0 +1,66 @@
+name: Publicar novedades programadas
+
+# Cada mañana comprueba si hay un artículo con fecha de hoy (hora de Canarias) y, si lo hay,
+# reconstruye la web y la publica en la rama gh-pages (GitHub Pages, ochoonzas.com).
+# También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
+
+on:
+  # Programación diaria: se activa cuando el cliente apruebe los artículos.
+  # schedule:
+  #   - cron: "17 7 * * *" # 07:17 UTC: 7:17 en Canarias en invierno, 8:17 en verano
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Atlantic/Canary
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: ¿Toca publicar hoy?
+        id: hoy
+        run: |
+          HOY=$(date +%F)
+          echo "Hoy en Canarias: $HOY"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || grep -q "date: \"$HOY\"" src/components/sites/ochoonzas/posts.ts; then
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "Hoy no hay ningún artículo programado."
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.hoy.outputs.publicar == 'si'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Construir la web
+        if: steps.hoy.outputs.publicar == 'si'
+        run: |
+          npm ci
+          STATIC_EXPORT=1 npx next build
+          echo "ochoonzas.com" > out/CNAME
+          touch out/.nojekyll
+
+      - name: Publicar en gh-pages
+        if: steps.hoy.outputs.publicar == 'si'
+        run: |
+          cd out
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Publicación programada $(date +%F)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
